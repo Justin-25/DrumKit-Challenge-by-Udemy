@@ -48,10 +48,25 @@ var clickMe = document.querySelectorAll("button");
         clickMe[i].addEventListener("click", function() {
             var soundButtons = this.innerHTML;
             keyBoardSound(soundButtons);
+
+            keyAnimation(soundButtons);
         })
     }
 
     document.addEventListener("keydown", function(event) {
         keyBoardSound(event.key);
+
+        keyAnimation(event.key);
     });
 
+    function keyAnimation(currentKey) {
+        
+        var activeKey = document.querySelector("." + currentKey);
+
+        activeKey.classList.add("pressed");
+
+        setTimeout(() => {
+            activeKey.classList.remove("pressed");
+        }, 1000)
+
+    }
